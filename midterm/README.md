@@ -1,4 +1,5 @@
 # My StudySpace: a customizable study workspace
+# Presentation Link: https://canva.link/e9cync4tror6v0d
 
 ## What it is for
 This is an app for users who need to reduce distractions during their study sessions through this adaptable workspace that can be configured to their unique needs for that session. The user can build their page using different preconfigured widgets and style them according to their preferences from a limited palette of options mainly using blues and greens to promote calm and reduce the distracyion of customizing the space before working. The then can use and save their layouts to fit their specific session whether it is completing a reading or studying for a test!
