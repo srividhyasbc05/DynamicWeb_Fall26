@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import SaveStatus from '../shared/SaveStatus';
 import { changeContent, selectContent, selectContentStatus } from '../../features/contentSlice';
@@ -7,13 +6,18 @@ import { changeContent, selectContent, selectContentStatus } from '../../feature
 const TextWidget = ({ widgetId, editing }) => {
   // Store the widget's title.
   //but we'll use the WidgetShell to handle the title.
-  //const [title, setTitle] = useState('Intention');
+
 
   // Store the text the user writes.
   const dispatch = useDispatch();
   const entry = useSelector((state) => selectContent(state, widgetId));
   const status = useSelector(selectContentStatus);
   const text = entry?.content ?? '';
+
+  // no typing until the saved text has arrived, or it would be overwritten
+  if (!widgetId) return <p role="alert">This widget has no id. Check WidgetRenderer.</p>;
+  if (status === 'failed') return <p role="alert">Could not load your note. Is `npm run server` running?</p>;
+  if (status !== 'succeeded') return <p>Loading…</p>;
 
   const handleChange = (event) => {
     dispatch(changeContent({ widgetId, type: 'text', content: event.target.value }));
@@ -32,7 +36,7 @@ const TextWidget = ({ widgetId, editing }) => {
           aria-label="Note text"
           placeholder="What do I want to accomplish today?"
           value={text}
-          onChange={(event) => dispatch(changeContent({ widgetId, type: 'text', content: event.target.value }))}
+          onChange={handleChange}
           rows={3}
           className="mt-1 w-full resize-y rounded-md border border-[#9db7b4] p-2"
         />

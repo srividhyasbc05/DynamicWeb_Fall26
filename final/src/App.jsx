@@ -77,7 +77,10 @@ const App = () => {
         color: styleSettings.textColor,
         fontFamily: bodyFonts[styleSettings.bodyFont],
         '--font-heading': headingFonts[styleSettings.headingFont],
+        '--ink': styleSettings.textColor,
+        '--paper': styleSettings.widgetColor,
       }}>
+        <WorkspaceHeader />
       <ActionBar />
       {/* New, only visible on failure: a failed add, remove or rename used to be console-only. */}
       {actionError && (

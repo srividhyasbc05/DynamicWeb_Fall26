@@ -1,11 +1,22 @@
 {
-  "todos": [],
+  "todos": [
+    {
+      "title": "update README after adding features",
+      "listId": "ZEV-nSRZGTs",
+      "done": false,
+      "id": "s-_wuwwFurI",
+      "notes": null,
+      "dueDate": "2026-12-19",
+      "dueTime": "12:10"
+    }
+  ],
   "widgets": [
     {
       "id": "d7zTuo7CVcY",
       "type": "timer",
       "title": "Focus Timer",
-      "settings": {}
+      "settings": {},
+      "column": 2
     },
     {
       "id": "ZEV-nSRZGTs",
@@ -24,24 +35,19 @@
       }
     },
     {
-      "id": "text-seed-20261218",
+      "id": "szbRu-JbhTc",
       "type": "text",
       "title": "Intention",
-      "settings": {}
-    },
-    {
-      "id": "HVLoQzOZdD8",
-      "type": "timer",
-      "title": "break timer",
-      "settings": {}
+      "settings": {},
+      "column": 1
     }
   ],
   "style": {
-    "pageColor": "#e8679a",
+    "pageColor": "#7d97f7",
     "pageOpacity": 1,
-    "widgetColor": "#ffffff",
-    "widgetOpacity": 1,
-    "textColor": "#292929",
+    "widgetColor": "#aecbe8",
+    "widgetOpacity": 0.65,
+    "textColor": "#a01c96",
     "widgetFinish": "color",
     "headingFont": "Kufam",
     "bodyFont": "Inter",
@@ -52,10 +58,10 @@
   },
   "widgetContent": [
     {
-      "id": "text-seed-20261218",
-      "widgetId": "text-seed-20261218",
+      "id": "vb1FgSk3-Ig",
+      "widgetId": "szbRu-JbhTc",
       "type": "text",
-      "content": "A small step today still counts butt."
+      "content": "finish webdev final and make sure db bugs are gone..."
     }
   ],
   "templates": [

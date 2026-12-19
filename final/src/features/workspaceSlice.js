@@ -3,10 +3,12 @@ import * as widgetsApi from '../components/shared/widgetsAPI'     // axios only
 import * as templatesApi from '../components/shared/templatesAPI' // axios only
 import * as todosApi from '../components/list/todosAPI'           // axios only (used to clean up a list's tasks)
 import { widgetTypes } from '../components/data/widgetTypes'
-import { discardContent } from './contentSlice'
+import { columnOf } from '../components/data/columns'
+
 
 // One-directional dependency: workspace imports from appearance, never the reverse.
 // applyTemplate needs to replace and save the style.
+import { discardContent } from './contentSlice'
 import { styleReplaced, saveStyle } from './appearanceSlice'
 
 // User-facing messages. Real errors go to the console.
@@ -33,12 +35,14 @@ export const fetchWidgets = createAsyncThunk(
 // Now takes an object so applyTemplate can also pass a title and settings.
 export const addWidget = createAsyncThunk(
   'workspace/addWidget',
-  async ({ type, title, settings }) => {
+  async ({ type, title, settings, column }) => {
     const newWidget = {
       id: `${type}-${crypto.randomUUID()}`,
       type,
       title: title ?? widgetTypes[type].defaultTitle,
       settings: settings ?? {},
+      column: column ?? widgetTypes[type].defaultColumn,
+
     }
     // The server assigns its own id and sends back the saved record. We return THAT
     // record, so the store holds the real id (the list's tasks are keyed by it).
@@ -114,6 +118,20 @@ export const updateWidgetSettings = ({ id, changes }) => (dispatch) => {
   dispatch(widgetSettingsChanged({ id, changes }))
   return dispatch(saveWidgetSettings(id))
 }
+
+// Moving a widget changes one field, `column`, which lives on the widget itself
+// (settings is for things only one widget type understands).
+export const saveWidgetColumn = createAsyncThunk(
+  'workspace/saveWidgetColumn',
+  async (id, { getState }) => {
+    const widget = getState().workspace.widgets.find((w) => w.id === id)
+    return await widgetsApi.updateWidget(id, { column: widget.column })
+  }
+)
+export const moveWidget = ({ id, column }) => (dispatch) => {
+  dispatch(widgetMoved({ id, column }))   // instant
+  return dispatch(saveWidgetColumn(id))   // then the server
+}
 // we also need this for the checkbox in the settings panel. It is a thunk so it can read the store
 
 // A thunk can read the WHOLE store with getState, which is why this is a thunk and not a
@@ -126,6 +144,7 @@ export const saveTemplate = createAsyncThunk(
       name,
       // ids and content are left out on purpose: a template is a recipe, not a copy
       widgets: workspace.widgets.map(({ type, title, settings }) => {
+        const column = columnOf(widget) // saved explicitly, so old widgets without one are filled in
         if (type !== 'progress') return { type, title, settings }
         // Widget ids change when a template is applied, so a progress widget records
         // WHERE its lists sit in this array instead of their ids.
@@ -201,6 +220,11 @@ const workspaceSlice = createSlice({
       const widget = state.widgets.find((w) => w.id === id)
       if (widget) widget.settings = { ...widget.settings, ...changes }
     },
+    widgetMoved(state, action) {
+      const { id, column } = action.payload
+      const widget = state.widgets.find((w) => w.id === id)
+      if (widget) widget.column = column
+    },
   },
 
   // EXTRAREDUCERS: how this slice reacts to actions it did not define (the thunks').
@@ -248,7 +272,7 @@ const workspaceSlice = createSlice({
   },
 })
 
-export const { widgetRenamed, widgetSettingsChanged } = workspaceSlice.actions
+export const { widgetRenamed, widgetSettingsChanged, widgetMoved } = workspaceSlice.actions
 
 // =================================================================== SELECTORS
 // Read-only. They return the stored value itself, so the reference stays the same

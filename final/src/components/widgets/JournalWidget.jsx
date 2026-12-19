@@ -7,6 +7,7 @@ const JournalWidget = ({ widgetId }) => {
   const entry = useSelector((state) => selectContent(state, widgetId));
   const status = useSelector(selectContentStatus);
 
+  if (!widgetId) return <p role="alert">This widget has no id. Check WidgetRenderer.</p>;
   if (status === 'failed') return <p role="alert">Could not load your journal. Is `npm run server` running?</p>;
   if (status !== 'succeeded') return <p>Loading…</p>;
 

@@ -42,7 +42,7 @@ const ListItem = (props) => {
         aria-label={`Done: ${task.title}`}
         checked={task.done}
         onChange={() => dispatch(toggleTask(task.id))}
-        className="h-7 w-7 shrink-0 cursor-pointer appearance-none rounded-full border border-[#255873] bg-white checked:border-[9px] checked:border-[#255873]"
+        className="h-7 w-7 shrink-0 cursor-pointer appearance-none rounded-full border border-[var(--ink)] bg-[var(--paper)] checked:border-[9px] checked:border-[var(--ink)]"
       />
       <div className="min-w-0 flex-1 break-words">
         <p className={`text-sm font-semibold ${task.done ? 'line-through opacity-50' : ''}`}>{task.title}</p>

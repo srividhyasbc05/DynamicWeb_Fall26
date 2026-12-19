@@ -11,7 +11,7 @@ const FinishRow = ({ label, style, onPick }) => (
         const selected = style.widgetFinish === key
         return (
           <button key={key} type="button" aria-pressed={selected} aria-label={`Finish ${name}`} onClick={() => onPick(key)}
-            className={`flex cursor-pointer flex-col items-center gap-1 rounded-md p-1 text-[10px] ${selected ? 'bg-[#e3f1f6] ring-2 ring-[#255873]' : ''}`}>
+            className={`flex cursor-pointer flex-col items-center gap-1 rounded-md p-1 text-[10px] ${selected? 'bg-[color-mix(in_srgb,var(--ink)_15%,var(--ink)_15%)]' : 'bg-transparent'}`}>
             <span className="h-4 w-full rounded-sm" style={{ backgroundColor, border: border.replace(/\d+px/, '1px'), boxShadow }} />
             {name}
           </button>

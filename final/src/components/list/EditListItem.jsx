@@ -38,7 +38,7 @@ const EditListItem = (props) => {
     }
 
     return(
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2 rounded-xl border border-[#9db7b4] bg-[#fbfffd] p-3 text-[#17282b]">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-2 rounded-xl border border-[var(--ink)] bg-[var(--paper)] p-3 text-[var(--ink)]">
       <input
         type="text"
         aria-label="Task title"

@@ -6,9 +6,11 @@ import ListWidget from './widgets/ListWidget'
 import JournalWidget from './widgets/JournalWidget'
 import TimerWidget from './widgets/TimerWidget'
 import ProgressWidget from './widgets/ProgressWidget'
-
 import TextWidget from './widgets/TextWidget'
+
 import WidgetShell from './WidgetShell'
+import { columnOf } from './data/columns'
+
 
 const WidgetRenderer = ({ widget }) => {
 
@@ -41,6 +43,7 @@ const WidgetRenderer = ({ widget }) => {
     <WidgetShell
       id={widget.id}
       type={widget.type}
+      column={columnOf(widget)}
       title={widget.title}
       editing={editing}
       onEdit={hasEditButton ? () => setEditing(!editing) : undefined}
