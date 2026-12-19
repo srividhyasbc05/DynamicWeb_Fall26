@@ -13,6 +13,26 @@ const ModalPage = () => {
   const handleClick = () => setModalOpen(true)
   const handleClose = () => setModalOpen(false)
 
+  const modalContent = <p>This is modal content populated by the children prop!</p>
+
+  // Passing the buttons in as a prop means the same Modal can be a confirm
+  // dialog, a wizard step, or anything else.
+  const actionBar = (
+    <>
+      <Button
+        success
+        outline
+        onClick={() => console.log('other button function fired!')}
+        className="mr-8"
+      >
+        Some Prompt...
+      </Button>
+      <Button danger outline onClick={handleClose}>
+        Close Modal
+      </Button>
+    </>
+  )
+
   return (
     <div>
       {/* enough text to make the page scroll, so we can see why `fixed`
@@ -27,7 +47,11 @@ const ModalPage = () => {
         Open Modal!
       </Button>
 
-      {modalOpen && <Modal  onClose={handleClose}/>}
+      {modalOpen && (
+        <Modal onClose={handleClose} actionBar={actionBar} crazy>
+          {modalContent} 
+        </Modal>
+      )}
     </div>
   )
 }

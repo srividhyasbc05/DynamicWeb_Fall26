@@ -2,7 +2,7 @@
 
 import {useState} from 'react'
 import TodoEdit from './TodoEdit'
-import useTodosContext from '../hooks/use-todos-context'
+import useTodosContext from '../context/use-todos-context'
 
 
 const TodoItem = (props) => {

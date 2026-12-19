@@ -1,0 +1,19 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "title": "Wake the hell up",
+      "done": false
+    },
+    {
+      "id": 2,
+      "title": "Read the week 06 notes",
+      "done": false
+    },
+    {
+      "title": "death is imminent",
+      "id": 3,
+      "done": false
+    }
+  ]
+}

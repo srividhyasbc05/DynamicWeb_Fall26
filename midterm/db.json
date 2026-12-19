@@ -1,30 +1,78 @@
 {
   "todos": [
     {
-      "title": "cry",
+      "title": "edit video",
       "listId": "BzKngEkdJbw",
-      "done": true,
+      "done": false,
       "id": "F0pc9F44_0Q"
+    },
+    {
+      "title": "finish presentation",
+      "listId": "KEfBL62Ep7M",
+      "done": false,
+      "id": "iTF4HMMPspE"
+    },
+    {
+      "title": "stats hw",
+      "listId": "KEfBL62Ep7M",
+      "done": false,
+      "id": "odV72vYrZuo"
+    },
+    {
+      "title": "clean my room",
+      "listId": "BzKngEkdJbw",
+      "done": false,
+      "id": "9AdGYtX3ZD8"
     }
   ],
   "widgets": [
     {
       "id": "KEfBL62Ep7M",
       "type": "list",
-      "title": "One Thing",
+      "title": "My todo list",
       "settings": {}
     },
     {
       "id": "BzKngEkdJbw",
       "type": "list",
-      "title": "die",
+      "title": "dopamine menu",
+      "settings": {}
+    },
+    {
+      "id": "dSD8subNQCM",
+      "type": "timer",
+      "title": "Focus Timer",
+      "settings": {}
+    },
+    {
+      "id": "CUy_k-X6a8w",
+      "type": "timer",
+      "title": "Break Timer",
+      "settings": {}
+    },
+    {
+      "id": "BUnamrLNKAE",
+      "type": "text",
+      "title": "Intention",
+      "settings": {}
+    },
+    {
+      "id": "g4559nuXUP4",
+      "type": "journal",
+      "title": "Daily Journal",
+      "settings": {}
+    },
+    {
+      "id": "j2VI962l1vY",
+      "type": "text",
+      "title": "Reminders",
       "settings": {}
     }
   ],
   "style": {
-    "pageColor": "#013026",
+    "pageColor": "#101b39",
     "pageOpacity": 1,
-    "widgetColor": "#97CD97",
+    "widgetColor": "#C592A8",
     "widgetOpacity": 1,
     "textColor": "#1e3a5f",
     "fontFamily": "sans",

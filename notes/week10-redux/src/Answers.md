@@ -1,0 +1,4 @@
+1. when selecting the favorites filter in the UI: ui/favoritesToggled
+when selecting a print as favorite: type(pin):"favorites/favoriteToggled"
+2. a print being favorited is not a constant state. If PRINTS.js is a source of immutable truth, then favorte flag should not exist there, espeically since favorites get reset every refresh. Creating a new list of ids to store favorites makes it its own derived state as the content is pulled from a source of truth
+It doesn't show up on the catalog at all and when i filter by favorites it is no longer there. An id that no longer points to anything should be cleaned up because that is a memory leak. 

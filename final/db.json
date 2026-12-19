@@ -1,0 +1,180 @@
+{
+  "todos": [],
+  "widgets": [
+    {
+      "id": "d7zTuo7CVcY",
+      "type": "timer",
+      "title": "Focus Timer",
+      "settings": {}
+    },
+    {
+      "id": "ZEV-nSRZGTs",
+      "type": "list",
+      "title": "tasks for today",
+      "settings": {}
+    },
+    {
+      "id": "Z7gK1BkukLI",
+      "type": "progress",
+      "title": "Progress",
+      "settings": {
+        "listIds": [
+          "ZEV-nSRZGTs"
+        ]
+      }
+    },
+    {
+      "id": "text-seed-20261218",
+      "type": "text",
+      "title": "Intention",
+      "settings": {}
+    },
+    {
+      "id": "HVLoQzOZdD8",
+      "type": "timer",
+      "title": "break timer",
+      "settings": {}
+    }
+  ],
+  "style": {
+    "pageColor": "#e8679a",
+    "pageOpacity": 1,
+    "widgetColor": "#ffffff",
+    "widgetOpacity": 1,
+    "textColor": "#292929",
+    "widgetFinish": "color",
+    "headingFont": "Kufam",
+    "bodyFont": "Inter",
+    "headingSize": "md",
+    "headingWeight": "bold",
+    "bodySize": "md",
+    "bodyWeight": "normal"
+  },
+  "widgetContent": [
+    {
+      "id": "text-seed-20261218",
+      "widgetId": "text-seed-20261218",
+      "type": "text",
+      "content": "A small step today still counts butt."
+    }
+  ],
+  "templates": [
+    {
+      "id": "starter-deep-work",
+      "name": "Deep Work",
+      "widgets": [
+        {
+          "type": "timer",
+          "title": "Focus Timer",
+          "settings": {}
+        },
+        {
+          "type": "list",
+          "title": "One Thing",
+          "settings": {}
+        }
+      ],
+      "style": {
+        "pageColor": "#e8eef4",
+        "pageOpacity": 1,
+        "widgetColor": "#ffffff",
+        "widgetOpacity": 1,
+        "textColor": "#292929",
+        "fontFamily": "sans",
+        "headingSize": "md",
+        "headingWeight": "bold",
+        "bodySize": "md",
+        "bodyWeight": "normal"
+      }
+    },
+    {
+      "name": "2 lists",
+      "widgets": [
+        {
+          "type": "timer",
+          "title": "Focus Timer",
+          "settings": {}
+        },
+        {
+          "type": "list",
+          "title": "One Thing",
+          "settings": {}
+        },
+        {
+          "type": "list",
+          "title": "Dopamine menu",
+          "settings": {}
+        }
+      ],
+      "style": {
+        "pageColor": "#1f2430",
+        "pageOpacity": 1,
+        "widgetColor": "#faf5ec",
+        "widgetOpacity": 0.55,
+        "textColor": "#292929",
+        "fontFamily": "sans",
+        "headingSize": "md",
+        "headingWeight": "bold",
+        "bodySize": "md",
+        "bodyWeight": "normal"
+      },
+      "id": "8sMDzI5qqeA"
+    },
+    {
+      "name": "test 1",
+      "widgets": [
+        {
+          "type": "timer",
+          "title": "Focus Timer",
+          "settings": {}
+        },
+        {
+          "type": "list",
+          "title": "tasks for today",
+          "settings": {}
+        },
+        {
+          "type": "progress",
+          "title": "Progress",
+          "settings": {
+            "listPositions": [
+              1
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "title": "Intention",
+          "settings": {}
+        },
+        {
+          "type": "journal",
+          "title": "Daily Journal",
+          "settings": {}
+        },
+        {
+          "type": "timer",
+          "title": "break timer",
+          "settings": {}
+        }
+      ],
+      "style": {
+        "pageColor": "#7d97f7",
+        "pageOpacity": 1,
+        "widgetColor": "#66e0b0",
+        "widgetOpacity": 0.6,
+        "textColor": "#3d0fbf",
+        "widgetFinish": "line",
+        "headingFont": "Kufam",
+        "bodyFont": "System",
+        "headingSize": "md",
+        "headingWeight": "bold",
+        "bodySize": "md",
+        "bodyWeight": "normal",
+        "fontFamily": "sans"
+      },
+      "id": "3geezZnlMGU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
